@@ -17,7 +17,6 @@ import (
 	"time"
 
 	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
 )
 
 // --- Constants for UI Modes and Sorting ---
@@ -220,15 +219,15 @@ func (m *model) getNetworkStats() statsUpdatedMsg {
 	sort.Slice(displayInfos, func(i, j int) bool {
 		switch m.sortBy {
 		case sortByUploadRate:
-			return sortByUploadRate(displayInfos[i], displayInfos[j])
+			return compareByUploadRate(displayInfos[i], displayInfos[j])
 		case sortByDownloadRate:
-			return sortByDownloadRate(displayInfos[i], displayInfos[j])
+			return compareByDownloadRate(displayInfos[i], displayInfos[j])
 		case sortByProcessName:
 			return displayInfos[i].ProcessName < displayInfos[j].ProcessName
 		case sortByPID:
 			return displayInfos[i].PID < displayInfos[j].PID
 		case sortByTotalIO:
-			return sortByTotalIO(displayInfos[i], displayInfos[j])
+			return compareByTotalIO(displayInfos[i], displayInfos[j])
 		default: // sortByTotalConns
 			return displayInfos[i].TotalConns > displayInfos[j].TotalConns
 		}
@@ -452,21 +451,21 @@ func (m *model) processDetailsToDisplayInfo(details *netinfo.FullProcessDetails)
 }
 
 // --- Sorting Helpers ---
-func sortByUploadRate(a, b processDisplayInfo) bool {
+func compareByUploadRate(a, b processDisplayInfo) bool {
 	if a.HasIOData && b.HasIOData {
 		return a.UploadRateValue > b.UploadRateValue
 	}
 	return a.HasIOData && !b.HasIOData
 }
 
-func sortByDownloadRate(a, b processDisplayInfo) bool {
+func compareByDownloadRate(a, b processDisplayInfo) bool {
 	if a.HasIOData && b.HasIOData {
 		return a.DownloadRateValue > b.DownloadRateValue
 	}
 	return a.HasIOData && !b.HasIOData
 }
 
-func sortByTotalIO(a, b processDisplayInfo) bool {
+func compareByTotalIO(a, b processDisplayInfo) bool {
 	if a.HasIOData && b.HasIOData {
 		return a.TotalIO > b.TotalIO
 	}
