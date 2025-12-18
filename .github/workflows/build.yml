@@ -23,7 +23,7 @@ jobs:
         go-version: '1.24.3'
 
     - name: Build
-      run: go build -o gonet-top.exe .
+      run: go build -o gonet-top.exe ./cmd/gonet-top
 
     - name: Run application and generate traffic
       run: |
